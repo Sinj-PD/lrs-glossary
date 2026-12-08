@@ -1,6 +1,6 @@
 ## Glossary
 
-Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal Domain ontology drafts are provisional and many definitions await Policy and Business agreement; those flagged as open are noted.
+Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal Domain ontology, the previous glossary version and reference material in this confluence space have been used to create this glossary.
 
 ### Acronyms
 
