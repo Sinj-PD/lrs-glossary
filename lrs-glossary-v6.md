@@ -31,7 +31,7 @@ Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal D
 - **CDP**: Core Delivery Platform. Defra's AWS hosting platform that KRDS and LIS run on.
 - **CED**: Central Equine Database. UK horse passport database, available to Defra, Passport Issuing Organisations, FSA, local authorities and police.
 - **CETAS**: Cattle Ear Tag Allocation Service. Legacy system replaced by LUIS; LITP plans to archive its data before decommissioning.
-- **CI / Defra CI**: Defra Customer Identity. Defra's external identity service; sits between GOV.UK One Login and LIS, and hosts the Trusted Third Party capability.
+- **CI / Defra CI**: Defra Customer Identity. Defra's external identity service; sits between GOV.UK One Login and Livestock front end services, and hosts the Trusted Third Party capability.
 - **CII**: Cattle Identity Inspection. Cattle identification field visits; the CII database sends discrepancy markers to CTS overnight. **CII4** is the letter warning a keeper their inactive holding will close in 14 days. Note: the I&E documents say "Cattle Identification Inspection".
 - **CL**: Common Land number (e.g. CL1), unique to each common.
 - **CLA**: Core Livestock Application. System operated by LI Ltd for Defra providing England sheep tracking; automatically creates digital records of reported sheep, goat and deer (SGD) movements. Also used, with the "Sheep Bureau", for sheep veterinary attestation.
