@@ -1,6 +1,4 @@
-## Glossary
-
-Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal Domain ontology, the previous glossary version and reference material in this confluence space have been used to create this glossary.
+Lost in a herd of acronyms? CPH, CTS, SAM, NOR… we've rounded them all up in one place. Built from the Animal Domain ontology, earlier glossary versions and reference material in this space. Anything marked **(?)** is still a bit of a stray, so help us bring it home. Want the Markdown? Grab it from the repo. Spotted a mistake or a missing term? Hit **Suggest a change** below.
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · J · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · Q · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · X · Y · Z
 
@@ -199,6 +197,7 @@ Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal D
 
 ### <a name="o"></a>O
 
+- <a name="Official veterinarian"></a>**Official veterinarian**: (often called an Official Veterinarian or OV) is a qualified vet authorised by the government to carry out statutory, public-health, and regulatory veterinary work on its behalf. Duties include export & travel certification: Checking animals and signing official export health certificates or pet travel documents to meet destination rules; Disease control & farm testing: Carrying out statutory surveillance and testing, such as bovine tuberculosis (TB) skin testing, and helping spot or control notifiable diseases; Food safety & slaughterhouse checks: Inspecting live animals before slaughter and checking meat, hygiene, and animal welfare in slaughterhouses.
 - <a name="olfg"></a>**OLFG**: One Login for Government Farming. Account agents need, with [Defra CI](#ci), after migration.
 - <a name="ontology"></a>**Ontology**: The agreed business meaning of a domain's information (concepts, definitions, relationships, attributes), separate from how systems implement it. Existing systems are evidence, not the definition.
 - <a name="ontology-and-delivery-lifecycle"></a>**Ontology and Delivery Lifecycle**: Nine-stage governance route: Draft Ontology → Domain Review → Agreement & Approval → [LDM](#ldm) → [CDM](#cdm) → Product Interpretation → Contract Design → Service Implementation → Conformance & Feedback, with gaps looping back to Domain Review.
@@ -265,7 +264,7 @@ Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal D
 
 ### <a name="u"></a>U
 
-- <a name="ucd"></a>**UCD**: User-Centred Design. With Content Design, reviews [ontology](#ontology) terminology against users' mental models.
+- <a name="ucd"></a>**UCD**: User-Centred Design. Includes the Content Design, User Research and Interaction Design professions focussed on identification of user needs, application clear wording and designs and rapid creation of new testable prototypes.
 - <a name="uk-view"></a>**UK View**: Function that aggregates livestock traceability data at UK level by sourcing [movement](#movement) history from England, Scotland and Wales (GB scope for the technology solution). Haulier data is a confirmed requirement for it.
 - <a name="unidentified-animal"></a>**Unidentified animal**: Untagged or duplicate-tagged animal found on inspection; may need DNA tests, may get a [NOR](#nor).
 
