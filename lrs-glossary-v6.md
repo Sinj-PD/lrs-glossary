@@ -1,0 +1,222 @@
+## Glossary
+
+Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal Domain ontology drafts are provisional and many definitions await Policy and Business agreement; those flagged as open are noted.
+
+### Acronyms
+
+- **AHDB**: Agriculture and Horticulture Development Board. Statutory levy board funded by farmers and manages GB pig traceability via eAML2.
+- **AHWP**: Animal Health and Welfare Pathway. Defra directorate initiative (not an ALB) promoting a proactive, preventative approach to livestock health, welfare and biosecurity in England.
+- **ALB**: Arm's Length Body. Bodies within the Defra group, including APHA, RPA, VMD, AHDB, EA and NE. They share keeper and holding data.
+- **AMES**: Animal Movement Enforcement System. Used by Local Authorities.
+- **AML1 / AML2 / eAML2**: Electronic (Animal) Movement Licence systems. AML1 (sheep) is decommissioned; AML2/eAML2 is still used for GB pig traceability and LITP aims to decommission it. Don't confuse with AMLS.
+- **AMLS / AMLS2**: Animal Movement Licensing System (AMLS2 is the current version). Holds common land links, showground and licence data. Being decommissioned, so its common land and standstill functions need a new home. Don't confuse with AMES or AML2.
+- **APHA**: Animal and Plant Health Agency. Defra executive agency safeguarding animal and plant health. LITP's main stakeholder. A major consumer of livestock information, responsible for disease control, inspections and enforcement; operates SAM.
+- **ARAMS**: Animal Reporting and Movement Service. Legacy system that historically managed sheep traceability (movements and holding registers).
+- **BA**: Business Analyst.
+- **BACS**: Bankers' Automated Clearing Services. Current way (with cheque) keepers pay for replacement passports; GOV.UK Pay is proposed instead.
+- **BAU**: Business as usual. Terms used to describe how things are operated currently.
+- **BCMS**: British Cattle Movement Service. Part of RPA; maintains the GB bovine database and manages CTS/HEAT. Runs the cattle back office (registrations, passports, amendments, NORs, I&E processing), so it's often referred to as "Back Office" in the new system context. The proposed new name of this team will be **Livestock Reporting Service**.
+- **BEID**: Bovine Electronic Identification. Introducing EID for cattle; seen as key to real-time reporting and decommissioning legacy systems.
+- **BIA**: Business Impact Assessment. Assesses operational impact of a change on the back office (e.g. NOR, Ports).
+- **BO**: Back Office. Internal staff (mostly BCMS) who process, correct and support. Contrast with Front Office (the keeper-facing service).
+- **BPS**: Basic Payment Scheme. Former land-based farm subsidy, replaced by Delinked Payments in 2024. Explains why many keepers know their CRN/SBI.
+- **BSE**: Bovine Spongiform Encephalopathy, a TSE. Why cattle over 48 months may be tested at death.
+- **bTB / TB**: Bovine tuberculosis. Major disease in England causing compulsory slaughter; the eradication programme targets OTF status by 2038. TB testing intervals and disease restrictions are held in SAM.
+- **BVD**: Bovine Viral Diarrhoea. Cattle disease costing the UK sector about £61m a year. See also PI.
+- **CADS**: Central Animal Data Store. Cross-nation data store; the future common source of truth for animal data across England, Scotland and Wales. MVP focuses on bovine data to enable CTS decommissioning; early livestock services run on CTS while CADS matures.
+- **cBCG**: Cattle Bacille Calmette-Guérin. The candidate cattle TB vaccine; its data must go into SAM, which needs upgrades to hold it.
+- **CCMT**: Customer Case Management Team. The RPA team BCMS/AMLS coordinate with on CPH issuance, common land and similar.
+- **CCOE**: Cloud Centre of Excellence. Defra GIO organisation in charge of infrastructure (outside of CDP).
+- **CDM**: Canonical Data Model. Stage 5 of the ontology lifecycle: the agreed standard representation (names, types, reference data) used to exchange data between products, APIs and events. Not a physical database model.
+- **CDP**: Core Delivery Platform. Defra's AWS hosting platform that KRDS and LIS run on.
+- **CED**: Central Equine Database. UK horse passport database, available to Defra, Passport Issuing Organisations, FSA, local authorities and police.
+- **CETAS**: Cattle Ear Tag Allocation Service. Legacy system replaced by LUIS; LITP plans to archive its data before decommissioning.
+- **CI / Defra CI**: Defra Customer Identity. Defra's external identity service; sits between GOV.UK One Login and LIS, and hosts the Trusted Third Party capability.
+- **CII**: Cattle Identity Inspection. Cattle identification field visits; the CII database sends discrepancy markers to CTS overnight. **CII4** is the letter warning a keeper their inactive holding will close in 14 days. Note: the I&E documents say "Cattle Identification Inspection".
+- **CL**: Common Land number (e.g. CL1), unique to each common.
+- **CLA**: Core Livestock Application. System operated by LI Ltd for Defra providing England sheep tracking; automatically creates digital records of reported sheep, goat and deer (SGD) movements. Also used, with the "Sheep Bureau", for sheep veterinary attestation.
+- **CPH**: County Parish Holding number. Nine-digit location identifier (format CC/PPP/HHHH) for land and buildings used to keep livestock, allocated by RPA. The key identifier for a holding and the scope for most access rules. Special series: 00-series for common land, 8000-series for slaughterhouses. CPH data is inconsistent across SAM, CTS and SITI Agri.
+- **CPP forms**: Cattle passport/paperwork form codes. **CPP9A** application for a replacement passport; **CPP12** a paper source of calf birth applications (?); **CPP35** Notice of Registration issued when an animal can't get a passport; **CPP40** evidence form for Local Authority/Trading Standards CTS access; **CPP52** the current single-page A4 cattle passport.
+- **CRN**: Customer Reference Number. RPA identifier; at least half of keepers or their delegates know theirs from subsidy claims. See also SBI.
+- **CSC**: Customer Service Centre. A route keepers use to make applications by phone.
+- **CTS**: Cattle Tracing System. Legacy back-end built for Defra by IBM and used by BCMS for GB cattle traceability (births, movements, deaths, passports). Pre-internet design that can't support modern traceability such as EID. LIS will replace it; it stays the system of record during early LIS phases.
+- **CTSM**: Cattle Tracing Service Mainframe. The "green screen" version of CTS used by internal staff. Same thing the I&E documents call **CTS Main** (run through Attachmate Reflection).
+- **CTSO / CTS Online**: Cattle Tracing System Online. Current web service for keepers and agents to record births (applications), movements and deaths. Being replaced by the LIS Front Office.
+- **CTS SIS**: Email service for cattle keepers to report births, movements and deaths. Expansion unknown, per the ADU glossary itself. Appears as source "SIS" in Data Attributes.
+- **CTS SSL / SSL**: (Cattle Tracing Service) Self-Service Line. Automated telephone and voice recognition channel for reporting births (applications), movements and deaths; run by Eckoh. Analysis recommends keeping it. Not the web security protocol.
+- **CTSWS / CTS WS**: Cattle Tracing System Web Services. Lets farm software and third-party software suppliers submit to CTS.
+- **CVO**: Chief Veterinary Officer. Lead government customer of livestock information, legally responsible for disease outbreak management; the UK CVO is the competent authority for international trade.
+- **DA**: Devolved Administrations. Scottish, Welsh and Northern Ireland governments, responsible for animal health and welfare controls; they run their own traceability systems (ScotEID, EIDCymru).
+- **DDC**: BCMS's document handling and scanning provider. Scans returned paper forms such as PPAFs.
+- **DDTS**: Defra's Digital, Data and Technology Services. Manages CADS and receives encrypted data extracts.
+- **Defra**: Department for Environment, Food and Rural Affairs. Owns policy and the LITP programme.
+- **DIVA**: Differentiating Infected from Vaccinated Animals. The diagnostic test approach (DST-F) needed for cattle TB vaccination.
+- **DOB**: Date of birth. Drives the 27-day registration deadline.
+- **DPIA**: Data Protection Impact Assessment. Mandatory UK GDPR risk assessment; must be reviewed when the multi-species service goes live.
+- **DSF**: Delivering Sustainable Futures. APHA programme transforming disease management capabilities.
+- **DST-F**: DIVA Skin Test - Fusion (protein). The DIVA skin test for vaccinated animals; SAM needs upgrading to hold its results.
+- **EHC**: Export Health Certificate. Needed before cattle can be exported.
+- **EID**: Electronic Identification. A microchip in a tag or implant that identifies an animal; Also in the names of the devolved systems ScotEID and EIDCymru. In the ontology an EID is one kind of Identification Device.
+- **EIDCymru**: Wales' livestock movement system, currently for sheep, goat and deer movements.
+- **ELH**: Entity Life History. The structured view of an Animal's life: Registration → In-Life → End of Life → Record Archived. Describes business events, not system processes, and is distinct from audit history. (Expansion inferred from the standard SSADM term; the drafts only say "Animal ELH".)
+- **EO / HEO**: Executive Officer / Higher Executive Officer. Civil service grades; CTS MI access is limited to them.
+- **ETAS**: Legacy back office system used by I&E alongside CTS Main, a legacy tag allocation system subsumed by LUIS.
+- **ETM**: Ear Tag Manufacturer. Approved companies producing ear tags (currently cattle, sheep and goats).
+- **FCI**: Food Chain Information. Information passed along the food chain; keepers can enter it digitally (voluntarily) at MVP.
+- **FCP**: Farming and Countryside Programme. An RPA/Defra programme developing the Single Front Door (SFD) front-end experience for farmers, focused first on payments.
+- **FMD**: Foot and Mouth Disease. Outbreak-duration modelling informed the LITP business case.
+- **FSA**: Food Standards Agency. Integrates with livestock data for farm-to-fork traceability; issues the 4-digit slaughterhouse number (called the MHS number in SAM).
+- **GDS**: Government Digital Service. Sets the service standards LIS must meet; also the Alpha/Beta phase model.
+- **GIO**: Group Infrastructure and Operations
+- **GMPP**: Government Major Projects Portfolio. Top tier of government projects; LITP joined in 2024.
+- **HEAT**: The back office case management and call logging tool. Provides the audit trail of customer contact; separate from CTS and doesn't store attachments.
+- **HLD**: High Level Design (technical document).
+- **HRA / LRA**: High Risk Area / Low Risk Area. TB risk areas in England; testing intervals (6-monthly or annual) depend on the area.
+- **IAT**: An I&E processing team that handles inspection failures and markers.
+- **ibTB**: Interactive online map of TB breakdowns in England and Wales over the past 10 years.
+- **I&E**: Inspection and Enforcement. Teams that handle field visit results, markers, restrictions, referrals and prosecutions.
+- **IL**: Integration Layer, the feed layer CADS uses in early phases. Based on Mulesoft, but separate from the strategic GIO solution which is Dell Boomi.
+- **IPAFFS**: Import of Products, Animals, Food and Feed System (public). Relevant to ports and future integration.
+- **IQIS**: Document scanning and storage system for BCMS (also spelled IQUIS).
+- **ISH**: Identity Service Helper, also called the Strategic Auth Service. Checks a signed-in user is entitled to the CPH they act on.
+- **IVR**: Interactive Voice Response. The telephone reporting technology behind the Self-Service Line (SSL).
+- **KBT**: Knowledge Based Trading. Giving industry actionable information (health records, disease status) to support trading decisions.
+- **KBV**: Knowledge-based verification. Security questions back office uses to confirm a caller's identity and authority over a holding.
+- **KRDS**: Keeper Reference Data Service. Consolidates keeper contact and address data in one repository. Project documents add that it aggregates keeper, holding and location data from SAM, CTS, AMLS2 and AMES, flags mismatches, and returns a user's SAM role per CPH. Note: the ADU glossary names LI Ltd as the consumer, while the KRDS brief names LIS and the Strategic Auth Service.
+- **LA**: Local Authority. Includes Trading Standards; needs read access to traceability data for enforcement.
+- **LDM**: Logical Data Model. Stage 4 of the ontology lifecycle: technology-independent entities, attributes, relationships, cardinality and business identifiers derived from the agreed ontology.
+- **LDS**: Livestock Data Service - the overarching name for LITP's mission.
+- **LET / LFR markers**: I&E marker types on CTS records. Could mean Local Enforcement Team and Low Frequency Risk respectively (TBD).
+- **LI Ltd**: Livestock Information Limited. The original design-and-delivery joint venture and technology partner for LITP, owned 85% by Defra and 15% by AHDB. Developed the Livestock Information Platform and runs CLA and LUIS; its earlier passport-printing designs are reused as lessons. Don't confuse with LIS.
+- **LIP**: Livestock Information Platform. A previous incarnation of the multi-species platform developed by LI Ltd, recording registrations, movements, births and deaths. In July 2026 the decision was taken by LITP and Defra to bring development in house and rename the product.
+- **LIS**: Livestock Information Service. The working name for a single modern service for all livestock species, and England's multi-species traceability platform replacing CTS. Can be synonymous with LIP.
+- **LITP**: Livestock Information Transformation Programme. The Defra change programme transforming livestock traceability, sits within Defra's Europe, Biosecurity & Trade directorate.
+- **LOCODE**: UN location code, used for ports (IATA codes for airports).
+- **LRS**: Livestock Reporting Service. The new name for BCMS, the RPA customer service team that manages the platform.
+- **LUIS**: Livestock Unique Identification System (or Service). LI Ltd service, replacing CETAS and ETAS, that issues unique tag numbers for sheep, goats and cattle. Tag orders flow overnight from LUIS into CTS.
+- **MAPH / MAHW (?)**: Business area or programme whose proposed definition of Herd (all animals of one species on one holding) conflicts with APHA's Livestock Unit model. Expansions not given in the drafts.
+- **MHS**: Meat Hygiene Service (now part of FSA). An "MHS number" identifies slaughterhouses.
+- **MI**: Management information.
+- **MLS**: Minimum Launch-able Service. The Public Beta phase after Private Beta MVP (view animals, births, movements, deaths, plus a mature back office capability or service wrap initially focussed on CTSM while the front end services back onto CTS)
+- **MSP**: Multi-Species Platform. The core technology LITP is developing to replace single legacy tracing systems across species. Closely overlaps with older names like LIP/LIS.
+- **MVP**: Minimum Viable Product. The Private Beta phase: first real transaction (register a calf birth).
+- **NDOMs**: Notifiable Disease Outbreak Monitoring System. APHA disease management system that must be re-plumbed to work with the CADS.
+- **NOR / NoR**: Notice of Registration. Issued instead of a passport (e.g. late or failed registration). The animal is recorded but can't move normally or enter the food chain. The form is CPP35. In the ontology it's a type of Animal Identity Document, and must not be assumed to have the same regulatory effect as a passport.
+- **NPV**: Net Present Value. Present value of benefits minus costs; all LITP options currently show a negative NPV.
+- **NTID**: Notice to Identify. Issued by Local Authorities or inspectors when an animal's identity can't be established; I&E manages NTID restriction cases against ear tags. Which temporary identifier and device such an animal carries is an open question.
+- **OLFG**: One Login for Government Farming. Account agents need, with Defra CI, after migration.
+- **OTF**: Officially TB Free. England's bTB target status, by 2038.
+- **PAB**: Portfolio Approvals Board. Defra governance body that reviews submissions.
+- **PI**: Persistently Infected, a BVD status for an animal. Easily confused: in data-sharing documents PI means personal information.
+- **POC**: Proof of concept.
+- **PPAF**: Pre-Printed Application Form. Paper birth registration form for keepers who opted for the paper service.
+- **PVS**: Private Veterinary Practice/Services. Private vets who advise farmers and carry out tests.
+- **RACI**: Responsible, Accountable, Consulted, Informed. Used to assign roles across the ontology lifecycle.
+- **RAS (?)**: Appears as "RAS teams" raising intelligence for targeted visits, and as "RAS data". Expansion not found.
+- **RBAC**: Role-Based Access Control. How England's multi-species traceability platform replacing CTS decides what each user can see and do.
+- **RPA**: Rural Payments Agency. Pays farmers, applies penalties and fines, conducts inspections; allocates CPH numbers; BCMS sits within it.
+- **S3**: Amazon Simple Storage Service, the file store proposed on CDP for the passport print service.
+- **SAG**: The SAG database holds sheep and goat inspection results.
+- **SAM**: APHA's CRM and the system of record for parties, holdings and their associations.
+- **SBI**: Single Business Identifier. RPA customer identifier, used as a proxy to identify customers across ALBs.
+- **ScotEID**: Scotland's livestock movement and traceability system; already captures BVD vaccination and testing data.
+- **SFD**: Single Front Door. FCP initiative for one entry point to all farming services.
+- **SFTP**: Secure File Transfer Protocol. How CTS currently sends passport print batches to Adare (daily 7pm batch, 5pm BCMS cutoff, per LI's 2025 note).
+- **SGD**: Sheep, Goat and Deer. Species group being migrated onto the multi-species platform.
+- **SME**: Subject Matter Expert. Reviews ontology concepts alongside Data Stewards.
+- **SRO**: Senior Responsible Owner. The official accountable for a programme (named for LITP in the ADU glossary).
+- **Suspense**: The BCMS back office control for cattle transactions that fail CTS overnight validation and can't be applied to the animal record. Failed items are held for investigation, correction and revalidation. There are three separate areas: **Applications in Suspense** (birth/passport applications, with Day 10 correspondence and Day 26 incomplete registration plus CPP35), **Amendments in Suspense** (passport/animal amendments) and **Movements in Suspense** (movement/death notifications, with error codes ET ear tag, MT movement type, MD movement date, LC location/CPH and MR receipt date). Today it runs on MI-generated spreadsheets alongside CTS, HEAT and IQIS. A submitted correction counts as resolved only once it passes the next validation. The future approach is exception management in the back office workflow ("replace the capability, not the spreadsheet"). A zero-Suspense position at cutover isn't expected.
+- **tCPH**: Temporary County Parish Holding. CPH for temporary use of land; needs an application form and an existing permanent CPH. Creates a separate livestock unit; contrast with TLA.
+- **TDUG**: Traceability Design User Group. Industry and devolved authority (Wales Scotland) representatives who validate and co-design with LITP. Meet monthly
+- **TLA**: Temporary Land Association. Links extra land to an existing CPH for a period without creating a new unit.
+- **TSE**: Transmissible Spongiform Encephalopathies. Disease class (including BSE) linked to movement, licence and zoning restrictions. A death may trigger TSE testing; whether it's required is decided by the Animal (Disease and) Testing Domain using policy rules on species, age and circumstances, not by the Animal Domain.
+- **TSESS**: An I&E data supply and reporting team/extract, probably TSE surveillance related. Expansion not found.
+- **TTP**: Trusted Third Party. Defra CI capability recommended for Local Authority access.
+- **UCD**: User-Centred Design. With Content Design, reviews ontology terminology against users' mental models.
+- **VMD**: Veterinary Medicines Directorate. Must authorise the cattle BCG vaccine and DIVA test before use.
+- **W3P**: A mulesoft based managed transfer component or adapter; proposed as an optional transfer layer for passport printing, and the route for historical sheep data from LI Ltd into CADS. Dell Boomi is the Defra strategic integration layer.
+- **WHR**: Whole Herd Restriction. Enforcement restriction on all animals on a holding.
+- **WOAH**: World Organisation for Animal Health. International standards body; DST-F must be validated to its standards.
+
+### Plain terms
+
+- **Adare (now Mail Metrics)**: The supplier that prints cattle passports (Adare SEC, trading as Mail Metrics). CTS sends it batch files by SFTP; a CDP print gateway is proposed to take over that handoff in phases (shadow running, controlled proof, live pass-through, hybrid, then no CTS feed).
+- **Agent**: A delegated external user acting under an Agent Admin for a holding; can't normally delegate. In CTS today, agents link to keepers via a Government Gateway Agent ID.
+- **Aggregated / derived state**: A simplified overall status built from an Animal's parallel states (e.g. Alive + Lost + Restricted) for display. It is a view, never the source of truth.
+- **Alpha / Private Beta / Public Beta**: GDS delivery phases. Here: Steel Thread = Alpha, MVP = Private Beta, MLS = Public Beta.
+- **Animal**: "An individual member of a livestock species that is subject to identification and traceability requirements." It persists independently of the system recording it, its identifiers and devices, its holding, its keeper, movements and regulatory processes. Livestock species kept as pets are in scope; fish, bees, and zoo, exotic or wild animals outside agreed species are not. Provisional definition pending Policy review.
+- **Animal Collective**: Animals managed or regulated as a group rather than individually (e.g. sheep without individual records, counted at Herd level). The existing canonical schema calls it "all animals of a specific species on a site", which the drafts think is too narrow. Could mean herd, flock, group, batch, consignment or livestock unit; whether it's a business concept or a technical workaround is open. The domain scope also mentions an **Animal Group** with its own identifiers.
+- **Animal Domain**: The bounded context that owns what an Animal is, how it's identified, where it came from, its lineage and lifecycle condition. It references, but doesn't own, Holdings, Parties, Movements, Disease and Testing, Restrictions and Markers. Boundary test: "Does the concept describe the Animal itself, or something involving the Animal?"
+- **Animal Identifier**: The business identifier value for an Animal (e.g. UK123456789012), which may be official, replacement, previous, imported/foreign or temporary (NTID). An Animal can have several over its life. "The Animal Identifier identifies the Animal; the Identification Device carries it. Neither is the Animal." Whether an identifier can ever be reassigned, or more than one be active, is open.
+- **Animal Identity Document**: A document from the relevant authority that records or evidences an Animal's identity or registration: currently **Passport** and **NOR**. Has its own lifecycle (issue, replace, cancel, revoke, return); document status is separate from the Animal's state, so a cancelled document doesn't mean the animal is gone. Doesn't establish ownership. What a **Certificate of Registration** is remains an open question (?).
+- **Animal Life History**: See ELH. Phases are **Registration** (birth, import or other animal registration), **In-Life** (repeatable movements, device replacements, loss episodes, disease tests, restriction periods, identity documents), **End of Life** and **Record Archived**.
+- **Animal Lineage**: Biological parentage, recorded as links to other Animals: **Sire** (genetic father), **Genetic Dam** (genetic mother) and **Birth Dam** (carried and gave birth). The dams usually match but differ with embryo transfer; the Birth Dam is then a **Surrogate Dam**. Parents needn't be GB-registered. Separate from ownership and keeping.
+- **Animal Name**: Optional name an Animal is known by. Not unique, can change, and never replaces the Animal Identifier.
+- **Appeal**: A keeper's challenge to a NOR or late registration decision. Logged on HEAT and a spreadsheet today; recorded against the CPH in the to-be.
+- **Application**: A request to register an animal (a calf birth). Not yet an animal record until validated and recorded.
+- **Applications in suspense**: Applications that failed CTS's overnight validation and wait for back office to contact the keeper and correct them. About 14,000 a year.
+- **Assisted Digital**: Support for users who can't use the digital service themselves, e.g. via helpdesk.
+- **Back Office / Front Office**: Internal staff-facing side (Entra ID sign-in) vs keeper-facing side (One Login with Defra Customer Identity sign-in).
+- **Barcode labels**: Labels CTS issues for keepers to put on paper forms identifying animals.
+- **Birth registration**: Registering a calf in CTS/LIS. Must be done within 27 days of DOB. The ontology separates **Birth** (the biological event: Date or Year of Birth, place, birth dam, assisted/multiple birth, embryo transfer) from **Birth Registration** (the regulatory recognition of it).
+- **Breed**: Classification from a shared maintained list, applicable to a species (e.g. Dexter, Aberdeen Angus). Hybrids are treated as separate breeds (e.g. Aberdeen Angus Cross); how crossbreeds are represented still needs agreement. "Unknown" differs from "not supplied".
+- **Cattle API / Developer Hub / Keeper Auth (?)**: Product names from the knowledge pack. Their scope, owners and relationships (including whether Keeper Auth and KRDS are the same) are unverified.
+- **Common land**: Shared grazing land with a CL number and a 00-series CPH. Three types: contiguous (walk on), non-contiguous (transported) and quasi-common (e.g. marshes). Cattle and sheep reporting differ today.
+- **Competent Authority**: The authority legally responsible for a regulatory function, e.g. receiving registrations and device-application reports.
+- **CPH Holder**: The person or organisation SAM records as holding authority for a CPH; the primary Steel Thread user. Overlaps heavily with Livestock Owner in SAM. The ontology drafts stress that CPH Holder and Keeper are **different roles**: the CPH Holder relates to the Holding/Site, the Keeper to a Mark/Livestock Unit. One Party can hold both.
+- **Data Owner / Data Steward**: The Data Owner is accountable for, and approves, the agreed business meaning of a domain's data. Data Stewards and SMEs check operational correctness.
+- **Death (fallen stock vs kill)**: On-farm death is "fallen stock"; slaughterhouse death is a "kill". Same event, different terminology. The ontology's candidate End of Life events are **Died on Holding**, **Killed on Holding**, **Killed at Abattoir** and **Presumed Dead** (not yet agreed). Moving to an abattoir is a Movement; slaughter is a separate event. Date of Death and Date Death Reported can differ, as can place of death and carcass destination.
+- **Decision status (ontology)**: Statuses given to each reviewed concept: **Agreed**, **Agreed with action**, **Needs evidence**, **Semantic conflict**, **Approved** (Data Owner accepts for use) and **Agreed not justified** (valid but not worth implementing yet).
+- **Delegation**: Granting another user access to act for a CPH. Only the CPH Owner can appoint a Keeper Admin or Agent Admin; delegation depth is limited.
+- **Draft application**: To-be feature letting a keeper save an incomplete birth application (minimum: ear tag and DOB) and finish later, with reminders.
+- **Ear tag**: Official animal ID: UK + 6-digit herd mark + check digit + 5-digit animal number. Numbers are issued through LUIS. In the ontology an ear tag is an Identification Device that carries the Animal Identifier; it isn't the identifier itself.
+- **Entitlement**: A user's right to access a particular CPH in a particular role. Mastered in SAM; risk of drift if LIS back office edits it.
+- **Entra ID**: Microsoft identity service used for internal (back office) sign-in; App Roles map to LIS roles.
+- **Events vs state**: Events are the history of what happened to an Animal (birth, registration, movement, test); states are current conditions derived from them. States can run in parallel (an animal can be Alive, Stolen and Restricted at once), so there's no single state list. Corrections are audit history, not life events.
+- **Export**: An animal leaving the jurisdiction. Not biological death. Whether it's a Movement outcome, an End of Life event or both is still open, as is how a re-imported animal links to its old record.
+- **Field visit / inspection**: At least 3% of cattle holdings visited each year (random or risk-based), plus targeted visits.
+- **Government Gateway**: Legacy sign-in used by CTSO, agents and LAs today. Only for migration or exceptions in LIS.
+- **GOV.UK One Login**: The government sign-in for new external users, routed through Defra CI. Replaces Government Gateway for new users.
+- **Hauliers**: Transporters or haulage suppliers. Type 1 / Type 2 transporter authorisations depend on journey length (over 65km).
+- **Herd / Flock**: Species-dependent words for a group of animals. **Semantic conflict awaiting business decision**: MAPH/MAHW propose a Herd as all animals of one species on one holding (possibly several Marks and Keepers); APHA proposes several Livestock Units per holding, each with its own Mark and Keeper. Affects animal counts, keeper responsibility, testing and restrictions. Check which meaning a source uses.
+- **Herd mark**: 6-digit code in the ear tag identifying the herd/holding of origin. Mastered in SAM. See also Mark.
+- **Holding**: Land and premises where animals are kept, identified by a CPH. SAM data suggests "holding details" sometimes bundles several concepts (location, livestock unit, party). The ontology says an Animal's link to a holding must always be named: **Birth Holding** (born at), **Registration Holding** (registered against), **Keeper's Holding** (normally kept at), **Current Holding** (currently held at) and **Death Holding** (died at). Registration Holding is not necessarily the current location, and whether Current Holding is mastered or derived from movements is undecided.
+- **Identification Device**: The physical means that carries or displays an Animal Identifier: ear tag, electronic ear tag, microchip, bolus, tattoo, management tag, pastern band. Has its own states (allocated, applied, reserved, active, lost, damaged, removed, replaced, replicated, cancelled), separate from the animal's. Replacing a device doesn't normally change the identifier. Whether all devices can be called "tags" for users is open.
+- **Import registration / Animal registration**: The other two registration routes besides Birth Registration. Import registration records an animal entering the country (not moves between devolved administrations) and keeps its foreign identifier. Animal registration covers anything else (e.g. NTID cases); its exact use isn't defined yet.
+- **Inactive holding**: A CPH with no cattle activity for 12 months and no cattle present; may be closed after a CII4 letter.
+- **Keeper**: The person responsible for animals day to day, legally required to report. In the ontology drafts, Keeper responsibility attaches through a Mark/Livestock Unit (Party → Keeper Role → Mark/Livestock Unit → Animal) and must not be inferred from the CPH Holder or the animal's location. Whether a Keeper relates to a Herd or directly to an Animal is still open.
+- **Keeper Admin**: A proposed root role for a CPH holder or keeper with admin rights for a holding, appointed by the CPH Owner; may delegate to other keepers.
+- **Late registration / late application**: A birth registered more than 27 days after DOB. Non-compliant; results in a NOR, not a passport.
+- **Livestock Data Service**: LDS - Is the new mission for LITP.
+- **Livestock Owner**: SAM business role mapped from SAM LIVESTOCKOWNER. Has authority over livestock data for a CPH. Large overlap in SAM with CPH Holder but can be a separate individual; not the same as owning the CPH (CPH Owner, the root SAM role). Separate again from owning the animals (see Owner (animal)).
+- **Livestock Unit**: APHA's concept of a recognised livestock management unit on a Holding, each with its own Mark, Keeper, Species, Purpose and Usage. One holding can have several (e.g. a dairy unit and a beef unit). A tCPH creates a new Livestock Unit; a TLA doesn't. Competes with the MAPH/MAHW meaning of Herd (see Herd / Flock); flagged as a semantic conflict awaiting business decision.
+- **Lost / Stolen / Found**: Traceability events, not biological states. Lost = whereabouts unknown; Stolen = taken without authority (may carry a crime reference); Found = located after either, alive or dead. They set the animal's **Traceability Status**; an animal can be Alive and Stolen. A report followed by recovery is a **Loss Episode**. Being found doesn't restore holding, keeper or permissions.
+- **Marker / restriction**: Flags I&E place on animals or holdings (e.g. inspection discrepancies, WHR) that limit movement. In the ontology, Restriction is its own cross-domain concept: it can apply to Animals, Holdings, Collectives or Livestock Units, runs as a **Restriction Period** (applied → removed or expired), and its consequences are decided by Rules/Policy. Whether restrictions can apply to people or organisations is an open question.
+- **Mark (Herd Mark / Flock Mark)**: Identifier for a herd or Livestock Unit, owned by a Livestock Keeper and associated with a Holding. Purpose and Usage are recorded against it at herd registration. Mark ownership doesn't mean owning the animals; whether a Mark can span holdings is open.
+- **Movement**: Reporting an animal (or animals in a Collective) moving between holdings: an **Off Movement** (departure) then an **On Movement** (arrival). In MLS scope. A separate domain from Animal; movement history may be used to derive Current Holding. Moving onto a holding doesn't assign the animal to a particular Herd/Livestock Unit.
+- **Ontology**: The agreed business meaning of a domain's information (concepts, definitions, relationships, attributes), separate from how systems implement it. Existing systems are evidence, not the definition.
+- **Ontology and Delivery Lifecycle**: Nine-stage governance route: Draft Ontology → Domain Review → Agreement & Approval → LDM → CDM → Product Interpretation → Contract Design → Service Implementation → Conformance & Feedback, with gaps looping back to Domain Review.
+- **Owner (animal)**: In the ontology, ownership of an animal is its own Party Role, separate from keeping and from being CPH Holder. Not established by location, a Mark or a document.
+- **Owner vs keeper**: The animal owner, the CPH Owner and the keeper can be different people. Check which one a document means.
+- **Party / Party Role**: A Party is a person or organisation, owned by the Party/Keeper domain. A Party Role is the part it plays in relation to an Animal, Mark or Holding: Keeper, Owner, CPH Holder, Veterinarian, Reporter. The Animal Domain references roles rather than copying personal details.
+- **Passport**: The cattle ID document (CPP52) needed to move animals or enter the food chain. A type of Animal Identity Document. Related processes: **amendment** (fix details), **reissue**, **replacement** (lost; CPP9A plus fee) and **revoke** (removed by enforcement). Printed by Adare from CTS batch files; CTS marks "Passport Produced" after its overnight run, before physical printing. LI's design used document states Pending → Sent to Print → Issued.
+- **Presumed Dead**: Candidate end-of-life outcome for a lost or stolen animal that's never found. Not yet an agreed regulatory concept; who decides and after how long are open.
+- **Purpose / Usage**: Two related classifications. **Purpose** is why livestock are kept (e.g. Breeding); **Usage** is their production or operational use (e.g. Dairy). Recorded separately against the Mark (herd registration) and the Animal (animal registration), not inherited, and not tracked over time. Current codes are described as flawed. May be used to infer which Livestock Unit and Keeper an animal belongs to.
+- **Record Archived**: End of the information lifecycle for an Animal record, after retention requirements are met. Distinct from death or export.
+- **Registration**: Formal recognition of an Animal by the relevant authority. Separate from birth, identifier allocation and tagging, which can happen on different dates. Registration doesn't prove the animal is alive or where it is now. Records registration date, category (route), date received, authority, site and who registered it.
+- **Replacement vs replica (device)**: A replacement device is applied after loss or damage, normally carrying the same identifier; a replica is a duplicate of an existing device. How they differ, and when replacement means a new identifier, is an open question across species. Separately, for passports a **replacement** is an authorised new document, distinct from a reprint or failed-print retry.
+- **Report and View Livestock Information**: The new proposed name for the front-end service.
+- **Semantic conflict**: Where genuinely competing interpretations of a term exist (e.g. Herd vs Livestock Unit). Recorded and escalated to the Data Owner or governance, not settled by majority vote; approval of affected definitions is held.
+- **Sex**: Biological sex recorded using agreed codes. Separate from reproductive state (e.g. castration, infertility). Unknown, undetermined and not recorded may mean different things.
+- **Shadow running**: Phase 1A of the passport printing proposal: copying CTS print files to S3 to observe them, while CTS keeps sending live orders to **Adare (now Mail Metrics)**. Shadow files must never be sent as live orders.
+- **Species**: Industry common-name classification (cattle, bison, buffalo, sheep, goats, pigs, wild boar, deer), not scientific taxonomy. Governed as canonical reference data across services; the definitive in-scope list needs Policy approval.
+- **SPS / EU SPS agreement**: Sanitary and Phytosanitary agreement between the UK and the EU, covering animal health, plant health and food safety rules so that agrifood goods can move with fewer border checks. Defra's programme to implement it is in the Alpha phase. Likely to affect livestock traceability, export certification (EHC) and ports. EUDP is the Programme name, their scope and impact on LITP to be confirmed.
+- **Standstill**: Rule restricting movements off a holding for a period after animals arrive. Can be disapplied by APHA permit for quasi-commons.
+- **Steel thread**: The first thin end-to-end slice proving the architecture (Alpha): In our case this took the form of a CPH Holder signs in using Defra CI and views cattle on one holding, backed by CTS.
+- **Submission states**: The outcome a user sees: accepted, rejected, pending, failed. "Accepted by CTS validation" doesn't mean "recorded in CTS"; a passport only follows once recorded.
+- **System of record**: The authoritative source for a type of data: CTS for cattle (for now, CADS in future), SAM for parties and entitlements.
+- **Tagging**: User-facing term for applying an Identification Device to an Animal (an **Identification Device Application**): records application date, reason (initial, replacement or replica), date received, where and by whom. Separate from registration. SGD systems call a related date "Identification Date".
+- **Third-party software / farm software**: Commercial farm software that submits to CTS through CTS Web Services. Examples include Shearwell and Newline.
+- **UK View**: Function that aggregates livestock traceability data at UK level by sourcing movement history from England, Scotland and Wales (GB scope for the technology solution). Haulier data is a confirmed requirement for it.
+- **Unidentified animal**: Untagged or duplicate-tagged animal found on inspection; may need DNA tests, may get a NOR.
+- **Writeback**: Our platform writing animal updates back into CTS during coexistence. In printing, writeback can cause CTS to raise a duplicate print request, which the gateway must match and suppress.
