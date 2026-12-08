@@ -279,5 +279,3 @@ Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal D
 - <a name="whr"></a>**WHR**: Whole Herd Restriction. Enforcement restriction on all animals on a [holding](#holding).
 - <a name="woah"></a>**WOAH**: World Organisation for Animal Health. International standards body; [DST-F](#dst-f) must be validated to its standards.
 - <a name="writeback"></a>**Writeback**: Our platform writing animal updates back into [CTS](#cts) during coexistence. In printing, writeback can cause CTS to raise a duplicate print request, which the gateway must match and suppress.
-- **Unidentified animal**: Untagged or duplicate-tagged animal found on inspection; may need DNA tests, may get a NOR.
-- **Writeback**: Our platform writing animal updates back into CTS during coexistence. In printing, writeback can cause CTS to raise a duplicate print request, which the gateway must match and suppress.
