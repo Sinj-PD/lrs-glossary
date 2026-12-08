@@ -7,7 +7,7 @@ Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal D
 ### <a name="a"></a>A
 
 - <a name="adare"></a>**Adare (now Mail Metrics)**: The supplier that prints cattle [passports](#passport) (Adare SEC, trading as Mail Metrics). [CTS](#cts) sends it batch files by [SFTP](#sftp); a [CDP](#cdp) print gateway is proposed to take over that handoff in phases ([shadow running](#shadow-running), controlled proof, live pass-through, hybrid, then no CTS feed).
-- <a name="agent"></a>**Agent**: A delegated external user acting under an Agent Admin for a [holding](#holding); can't normally delegate. In [CTS](#cts) today, agents link to [keepers](#keeper) via a Government Gateway Agent ID.
+- <a name="agent"></a>**Agent**: A delegated external user acting on behalf of the CPH Holder for a [holding](#holding); In [CTS](#cts) today, agents link to [keepers](#keeper) via a Government Gateway Agent ID. Early delegation requirements suggest that neither operations or APHA require delegates to be categorised as agents or those delegates that are not agents.
 - <a name="aggregated"></a>**Aggregated / derived state**: A simplified overall status built from an Animal's parallel states (e.g. Alive + [Lost](#lost) + Restricted) for display. It is a view, never the source of truth.
 - <a name="ahdb"></a>**AHDB**: Agriculture and Horticulture Development Board. Statutory levy board funded by farmers and manages GB pig traceability via [eAML2](#aml1).
 - <a name="ahwp"></a>**AHWP**: Animal Health and Welfare Pathway. [Defra](#defra) directorate initiative (not an [ALB](#alb)) promoting a proactive, preventative approach to livestock health, welfare and biosecurity in England.
