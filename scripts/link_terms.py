@@ -11,14 +11,23 @@ What it does (and nothing else):
   * sorts entries A to Z under "### A", "### B" ... with a letter bar at the top
   * gives each entry an anchor (<a name="slug"></a>) so other entries can link to it
   * links the first mention of another entry's term in each description
+  * adds a "Back to top" link after each letter section
+  * adds a "Last updated" date (last commit that changed the file) and a
+    "Suggest a change" link to a new GitHub issue in this repository
 It never changes wording. Re-running it gives the same result, so new entries can be
 added anywhere (for example at the bottom) and the script puts them in place.
 """
+import datetime
+import os
 import re
+import subprocess
 import sys
 
 ENTRY = re.compile(r'^- (?:<a name="[^"]*"></a>)?\*\*(?P<term>.+?)\*\*:\s?(?P<desc>.*)$')
-LETTER_BAR = re.compile(r'^\[A\]\(#a\)')
+LETTER_BAR = re.compile(r'^(<a name="top"></a>)?\[?A\]?(\(#a\))? · ')
+META = re.compile(r'^_Last updated: (?P<date>[^_·]+?)(?: · \[Suggest a change\]\((?P<url>[^)]+)\))?_$')
+BACK_TO_TOP = "[Back to top](#top)"
+ISSUE_TEMPLATE = "glossary-change.md"
 OUR_LINK = re.compile(r'\[([^\]]+)\]\(#[a-z0-9-]+\)')
 
 # Terms too common or too generic to link (they'd link in nearly every entry or the wrong sense).
@@ -143,10 +152,42 @@ def sort_key(term):
     return re.sub(r"[^a-z0-9 ]", "", term.lower())
 
 
-def build(text):
+def last_updated(path, previous):
+    """Date of the last commit that changed the file; else the date already in it; else today."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path],
+                             capture_output=True, text=True, check=True).stdout.strip()
+        if out:
+            d = datetime.date.fromisoformat(out)
+            return f"{d.day} {d:%B %Y}"
+    except (OSError, subprocess.CalledProcessError, ValueError):
+        pass
+    if previous:
+        return previous
+    d = datetime.date.today()
+    return f"{d.day} {d:%B %Y}"
+
+
+def issue_url(previous):
+    """New-issue link for this repo. GitHub Actions supplies the repo name; otherwise keep the old link."""
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    if repo:
+        server = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
+        return f"{server}/{repo}/issues/new?template={ISSUE_TEMPLATE}"
+    return previous
+
+
+def build(text, path="glossary.md"):
     lines = text.splitlines()
     preamble, entries, in_body = [], [], False
+    old_date = old_url = None
     for i, line in enumerate(lines):
+        meta = META.match(line)
+        if meta:
+            old_date, old_url = meta.group("date").strip(), meta.group("url")
+            continue
+        if line.strip() == BACK_TO_TOP:
+            continue
         m = ENTRY.match(line)
         if m:
             in_body = True
@@ -168,12 +209,16 @@ def build(text):
         groups.setdefault(letter, []).append(
             f'- <a name="{slug(term)}"></a>**{term}**: {link_description(desc, slug(term), pats)}'
         )
-    bar = " · ".join(f"[{c}](#{c.lower()})" if c in groups else c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    bar = '<a name="top"></a>' + " · ".join(
+        f"[{c}](#{c.lower()})" if c in groups else c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    meta = f"_Last updated: {last_updated(path, old_date)}"
+    url = issue_url(old_url)
+    meta += f" · [Suggest a change]({url})_" if url else "_"
     while preamble and preamble[-1].strip() == "":
         preamble.pop()
-    out = preamble + ["", bar]
+    out = preamble + ["", meta, "", bar]
     for letter in sorted(groups):
-        out += ["", f'### <a name="{letter.lower()}"></a>{letter}', ""] + groups[letter]
+        out += ["", f'### <a name="{letter.lower()}"></a>{letter}', ""] + groups[letter] + ["", BACK_TO_TOP]
     return "\n".join(out) + "\n"
 
 
@@ -184,7 +229,7 @@ def main():
     path, check = args[0], "--check" in args
     with open(path, encoding="utf-8") as f:
         old = f.read()
-    new = build(old)
+    new = build(old, path)
     if check:
         if new != old:
             print(f"{path} needs updating: run python scripts/link_terms.py {path}")
