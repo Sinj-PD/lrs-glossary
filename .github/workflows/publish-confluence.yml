@@ -1,0 +1,37 @@
+name: Publish glossary to Confluence
+
+# Replaces your current md2cf step. Same trigger and secrets, but it publishes
+# through scripts/publish_confluence.py so the A to Z bar and term links work
+# in Confluence. Change the secret names on the right to match the ones your
+# current workflow uses.
+on:
+  push:
+    branches: [main]
+    paths:
+      - glossary.md
+      - scripts/**
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install md2cf
+        run: pip install md2cf==2.3.0
+
+      - name: Sort and link glossary
+        run: python scripts/link_terms.py glossary.md
+
+      - name: Publish to Confluence
+        env:
+          CONFLUENCE_HOST: ${{ secrets.CONFLUENCE_HOST }}
+          CONFLUENCE_USERNAME: ${{ secrets.CONFLUENCE_USERNAME }}
+          CONFLUENCE_PASSWORD: ${{ secrets.CONFLUENCE_PASSWORD }}
+          CONFLUENCE_PAGE_ID: "6655411854"
+        run: python scripts/publish_confluence.py glossary.md
