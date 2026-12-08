@@ -13,7 +13,7 @@ jobs:
       - run: >
           md2cf --host "https://eaflood.atlassian.net/wiki/rest/api"
           --username "${{ secrets.CONFLUENCE_USER }}"
-          --token "${{ secrets.CONFLUENCE_TOKEN }}"
+          --password "${{ secrets.CONFLUENCE_TOKEN }}"
           --space LDD
           --page-id 6655411854
           glossary.md
