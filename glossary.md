@@ -46,7 +46,7 @@ Terms marked **(?)** are inferred or unconfirmed and need checking. The Animal D
 - <a name="bps"></a>**BPS**: Basic Payment Scheme. Former land-based farm subsidy, replaced by Delinked Payments in 2024. Explains why many [keepers](#keeper) know their [CRN](#crn)/[SBI](#sbi).
 - <a name="breed"></a>**Breed**: Classification from a shared maintained list, applicable to a [species](#species) (e.g. Dexter, Aberdeen Angus). Hybrids are treated as separate breeds (e.g. Aberdeen Angus Cross); how crossbreeds are represented still needs agreement. "Unknown" differs from "not supplied".
 - <a name="bse"></a>**BSE**: Bovine Spongiform Encephalopathy, a [TSE](#tse). Why cattle over 48 months may be tested at [death](#death).
-- <a name="btb"></a>**bTB / TB**: Bovine tuberculosis. Major disease in England causing compulsory slaughter; the eradication programme targets [OTF](#otf) status by 2038. TB testing intervals and disease restrictions are held in [SAM](#sam).
+- <a name="btb"></a>**bTB / TB**: Bovine tuberculosis. Major disease in England causing compulsory slaughter (eradicated in Scotland); the eradication programme targets [OTF](#otf) status by 2038. TB testing intervals and disease restrictions are held in [SAM](#sam).
 - <a name="bvd"></a>**BVD**: Bovine Viral Diarrhoea. Cattle disease costing the UK sector about £61m a year. See also [PI](#pi).
 
 ### <a name="c"></a>C
