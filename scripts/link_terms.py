@@ -120,6 +120,25 @@ def link_description(desc, own_slug, pats):
     return desc
 
 
+def dedupe(entries):
+    """Drop exact repeats of an entry (ignoring links and anchors); stop on real clashes."""
+    seen, kept, problems = {}, [], []
+    for term, desc, line in entries:
+        key = slug(term)
+        text = (term, OUR_LINK.sub(r"\1", desc).strip())
+        if key not in seen:
+            seen[key] = (text, line)
+            kept.append((term, desc))
+        elif seen[key][0] == text:
+            print(f"Removed duplicate of '{term}' on line {line} (same as line {seen[key][1]}).")
+        else:
+            problems.append(f"  '{term}' on line {line} and '{seen[key][0][0]}' on line {seen[key][1]}")
+    if problems:
+        sys.exit("These entries share a name but have different text. Keep one of each pair "
+                 "(or rename one), then run again:\n" + "\n".join(problems))
+    return kept
+
+
 def sort_key(term):
     return re.sub(r"[^a-z0-9 ]", "", term.lower())
 
@@ -131,7 +150,7 @@ def build(text):
         m = ENTRY.match(line)
         if m:
             in_body = True
-            entries.append((m.group("term"), m.group("desc")))
+            entries.append((m.group("term"), m.group("desc"), i + 1))
         elif not in_body and not line.startswith("### ") and not LETTER_BAR.match(line):
             preamble.append(line)
         elif line.strip() == "" or line.startswith("### ") or LETTER_BAR.match(line):
@@ -140,10 +159,7 @@ def build(text):
             sys.exit(f"Line {i + 1} is not an entry, a heading or blank, so the script won't touch the file:\n  {line}")
     if not entries:
         sys.exit("No entries found.")
-    slugs = [slug(t) for t, _ in entries]
-    dupes = {s for s in slugs if slugs.count(s) > 1}
-    if dupes:
-        sys.exit("Two entries give the same anchor: " + ", ".join(sorted(dupes)))
+    entries = dedupe(entries)
 
     pats = build_patterns(entries)
     groups = {}
