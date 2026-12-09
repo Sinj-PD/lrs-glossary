@@ -1,4 +1,6 @@
-Lost in a herd of acronyms? CPH, CTS, SAM, NOR… we've rounded them all up in one place. Built from the Animal Domain ontology, earlier glossary versions and reference material in this space. Anything marked **(?)** is still a bit of a stray, so help us bring it home. Want the Markdown? Grab it from the repo. Spotted a mistake or a missing term? Hit **Suggest a change** below.
+Lost in a herd of acronyms? CPH, CTS, SAM, NOR… we've rounded them all up in one place. 
+Built from the Animal Domain ontology, earlier glossary versions and reference material in this space. Anything marked **(?)** is still a bit of a stray, so help us bring it home. Want the Markdown? Grab it from the repo or export this page in markdown. 
+Spotted a mistake or a missing term? Hit **Suggest a change** below.
 
 [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · J · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · Q · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · X · Y · Z
 
