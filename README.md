@@ -1,6 +1,6 @@
 # Livestock glossary
 
-The shared glossary of terms and acronyms for Defra's Livestock Information Transformation Programme (LITP) and the Livestock Reporting Service (LRS).
+The shared glossary of terms and acronyms for Defra's Livestock Information Transformation Programme (LITP) and the Agile Delivery Unit (ADU).
 
 - **Source:** `glossary.md` in this repository. This is the only place to edit it.
 - **Published view:** the Confluence page "Livestock Glossary" (LDD space, page ID 6655411854). It is overwritten on every publish, so **don't edit the Confluence page directly**, because your changes will be lost.
