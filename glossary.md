@@ -2,7 +2,7 @@ Lost in a herd of acronyms? CPH, CTS, SAM, NOR… we've rounded them all up in o
 Built from the Animal Domain ontology, earlier glossary versions and reference material in this space. Anything marked **(?)** is still a bit of a stray, so help us bring it home. Want the Markdown? Grab it from the repo or export this page in markdown. 
 Spotted a mistake or a missing term? Hit **Suggest a change** below.
 
-_Last updated: 9 December 2026_
+_Last updated: 11 December 2026_
 
 <a name="top"></a>[A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · J · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · Q · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · X · Y · Z
 
@@ -166,6 +166,7 @@ _Last updated: 9 December 2026_
 - <a name="herd"></a>**Herd / Flock**: Species-dependent words for a group of animals. **Semantic conflict awaiting business decision**: [MAPH](#maph)/MAHW propose a Herd as all animals of one [species](#species) on one [holding](#holding) (possibly several [Marks](#mark) and [Keepers](#keeper)); [APHA](#apha) proposes several Livestock Units per holding, each with its own Mark and Keeper. Affects animal counts, keeper responsibility, testing and restrictions. Check which meaning a source uses.
 - <a name="herd-mark"></a>**Herd mark**: 6-digit code in the [ear tag](#ear-tag) identifying the [herd](#herd)/[holding](#holding) of origin. Mastered in [SAM](#sam). See also [Mark](#mark).
 - <a name="hld"></a>**HLD**: High Level Design (technical document).
+- <a name="hobbyist"></a>**Hobbyist**: Someone who keeps livestock mainly for personal or non-commercial reasons, rather than to run a farming business.
 - <a name="holding"></a>**Holding**: Land and premises where animals are kept, identified by a [CPH](#cph). [SAM](#sam) data suggests "holding details" sometimes bundles several concepts (location, [livestock unit](#livestock-unit), [party](#party)). The [ontology](#ontology) says an Animal's link to a holding must always be named: **Birth Holding** (born at), **Registration Holding** (registered against), **Keeper's Holding** (normally kept at), **Current Holding** (currently held at) and **Death Holding** (died at). Registration Holding is not necessarily the current location, and whether Current Holding is mastered or derived from [movements](#movement) is undecided.
 - <a name="holding-register"></a>**Holding register / Herd register**: The [keeper](#keeper)'s own record of cattle on a [holding](#holding) (also called farm records). Checked against animals, [passports](#passport) and [CTS](#cts) at a [CII](#cii); records that don't meet the standard can lead to a [Farm Records Failure](#inspection-failure).
 - <a name="hra"></a>**HRA / LRA**: High Risk Area / Low Risk Area. [TB](#btb) risk areas in England; testing intervals (6-monthly or annual) depend on the area.
